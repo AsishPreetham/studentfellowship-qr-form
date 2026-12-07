@@ -23,7 +23,7 @@
         <input id="lastName" name="Last Name" type="text" autocomplete="family-name" required>
 
         <label for="email">Email</label>
-        <input id="email" name="Email" type="email" autocomplete="email">
+        <input id="email" name="Email" type="email" autocomplete="email" placeholder="you@gmail.com or you@outlook.com">
 
         <label for="phone">Phone number <span class="req">*</span></label>
         <input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required>
@@ -97,7 +97,8 @@
       if (!last.value.trim()) return showError('Please enter your last name.'), last.focus(), false;
       const digits = phone.value.replace(/\D/g, '');
       if (digits.length < 7 || digits.length > 15) return showError('Please enter a valid phone number.'), phone.focus(), false;
-      if (email.value.trim() && !email.checkValidity()) return showError('Please enter a valid email address.'), email.focus(), false;
+      const mail = email.value.trim();
+      if (mail && !/^[a-z0-9._%+-]+@(gmail|outlook)\.com$/i.test(mail)) return showError('Please enter a @gmail.com or @outlook.com email address.'), email.focus(), false;
       return true;
     }
 
