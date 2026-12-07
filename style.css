@@ -55,6 +55,35 @@ body {
   filter: drop-shadow(0 -4px 14px rgba(180, 210, 255, 0.25));
 }
 
+/* Gift boxes in the snow */
+.gifts { position: fixed; left: 0; right: 0; bottom: 0; height: 0; z-index: 1; pointer-events: none; }
+.pile { position: absolute; bottom: 4px; display: flex; align-items: flex-end; gap: 2px; }
+.gifts::after { /* snow drift in front of the gift bottoms */
+  content: ""; position: absolute; left: -5%; right: -5%; bottom: -10px; height: 26px;
+  background: linear-gradient(180deg, #f4f8ff, #dfe9fb);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -3px 12px rgba(180, 210, 255, 0.3);
+}
+.pile.left { left: 3vw; }
+.pile.right { right: 3vw; }
+.pile.middle { left: 50%; transform: translateX(-50%); bottom: 6px; }
+.gift {
+  display: block; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  transform-origin: 50% 100%;
+  animation: wiggle 4s ease-in-out infinite; animation-delay: var(--d);
+}
+@keyframes wiggle {
+  0%, 80%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-4deg) translateY(-2px); }
+  90% { transform: rotate(3deg); }
+  95% { transform: rotate(-1deg); }
+}
+@media (max-width: 520px) {
+  .pile { transform: scale(0.75); transform-origin: bottom left; }
+  .pile.right { transform-origin: bottom right; }
+  .pile.middle { display: none; }
+}
+
 /* ---------- String of Christmas lights ---------- */
 .lights {
   position: fixed; top: 0; left: 0; right: 0; height: 60px; z-index: 3;
@@ -212,5 +241,5 @@ legend { font-weight: 600; font-size: 1rem; margin-bottom: 10px; color: #e6ecfb;
   .card { box-shadow: none; background: #fff; border: 0; }
   h1 { color: #000; background: none; }
   .url { color: #333; }
-  .no-print, #sky, .lights, .moon, .ground { display: none; }
+  .no-print, #sky, .lights, .moon, .ground, .gifts { display: none; }
 }
