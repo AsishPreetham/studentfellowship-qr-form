@@ -10,7 +10,7 @@
  */
 
 const SHEET_NAME = 'Responses';
-const REQUIRED_FIELDS = ['First Name', 'Last Name', 'Phone'];
+const REQUIRED_FIELDS = ['First Name', 'Last Name', 'Phone', 'Interested in Future Events'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();

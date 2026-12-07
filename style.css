@@ -80,3 +80,17 @@ button:disabled { opacity: 0.6; cursor: wait; }
   .card { box-shadow: none; }
   .no-print { display: none; }
 }
+
+.step { margin: 0 0 6px; font-size: 0.8rem; font-weight: 600; color: #3b5bdb; text-transform: uppercase; letter-spacing: 0.04em; }
+.center { text-align: center; line-height: 1.35; }
+.xmas { text-align: center; font-size: 44px; margin: 6px 0 8px; }
+
+fieldset { border: 0; padding: 0; margin: 22px 0 0; }
+legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+.choice {
+  display: flex; align-items: center; gap: 10px;
+  margin: 8px 0 0; padding: 12px 14px;
+  font-weight: 500; border: 1px solid #cfd4df; border-radius: 8px; cursor: pointer;
+}
+.choice input { width: auto; margin: 0; accent-color: #3b5bdb; }
+.choice:has(input:checked) { border-color: #3b5bdb; background: #eef2ff; }

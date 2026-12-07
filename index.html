@@ -8,12 +8,14 @@
 </head>
 <body>
   <main class="card">
-    <section id="formView">
-      <h1>Student Fellowship</h1>
-      <p class="sub">Fill in your details below. It takes less than a minute.</p>
+    <!-- Each field's "name" becomes a column in the Google Sheet. -->
+    <form id="regForm" novalidate>
+      <!-- Page 1: details -->
+      <section id="step1">
+        <p class="step">Step 1 of 2</p>
+        <h1>Student Fellowship</h1>
+        <p class="sub">Fill in your details below. It takes less than a minute.</p>
 
-      <!-- Each field's "name" becomes a column in the Google Sheet. Add or remove fields freely. -->
-      <form id="regForm" novalidate>
         <label for="firstName">First name <span class="req">*</span></label>
         <input id="firstName" name="First Name" type="text" autocomplete="given-name" required>
 
@@ -29,15 +31,32 @@
         <!-- Honeypot for bots: hidden from people -->
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+        <button id="nextBtn" type="button">Next</button>
+      </section>
+
+      <!-- Page 2: Christmas message + question -->
+      <section id="step2" hidden>
+        <p class="step">Step 2 of 2</p>
+        <div class="xmas">🎄</div>
+        <h1 class="center">Thank you for joining us to celebrate this Joyous Christmas.</h1>
+
+        <fieldset>
+          <legend>Are you interested to join us for future events? <span class="req">*</span></legend>
+          <label class="choice"><input type="radio" name="Interested in Future Events" value="Yes" required> Yes</label>
+          <label class="choice"><input type="radio" name="Interested in Future Events" value="No"> No</label>
+        </fieldset>
+
         <button id="submitBtn" type="submit">Submit</button>
-        <div id="msg" class="msg" role="alert"></div>
-      </form>
-    </section>
+        <button id="backBtn" type="button" class="link">← Back</button>
+      </section>
+
+      <div id="msg" class="msg" role="alert"></div>
+    </form>
 
     <section id="doneView" class="done" hidden>
       <div class="tick">✓</div>
       <h1>Thank you!</h1>
-      <p class="sub">Your details have been recorded.</p>
+      <p class="sub">Your details have been recorded. Merry Christmas!</p>
       <button class="link" type="button" id="againBtn">Submit another response</button>
     </section>
   </main>
@@ -47,26 +66,58 @@
     const form = document.getElementById('regForm');
     const btn = document.getElementById('submitBtn');
     const msg = document.getElementById('msg');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const done = document.getElementById('doneView');
 
     function showError(text) {
       msg.textContent = text;
       msg.className = 'msg error';
     }
+    function clearError() { msg.className = 'msg'; }
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      msg.className = 'msg';
+    function show(view) {
+      clearError();
+      step1.hidden = view !== 'step1';
+      step2.hidden = view !== 'step2';
+      form.hidden = view === 'done';
+      done.hidden = view !== 'done';
+      window.scrollTo(0, 0);
+    }
 
+    // Returns true if page 1 is filled in correctly.
+    function validateStep1() {
       const first = document.getElementById('firstName');
       const last = document.getElementById('lastName');
       const phone = document.getElementById('phone');
       const email = document.getElementById('email');
-      if (!first.value.trim()) return showError('Please enter your first name.'), first.focus();
-      if (!last.value.trim()) return showError('Please enter your last name.'), last.focus();
+      if (!first.value.trim()) return showError('Please enter your first name.'), first.focus(), false;
+      if (!last.value.trim()) return showError('Please enter your last name.'), last.focus(), false;
       const digits = phone.value.replace(/\D/g, '');
-      if (digits.length < 7 || digits.length > 15) return showError('Please enter a valid phone number.'), phone.focus();
-      if (email.value.trim() && !email.checkValidity()) return showError('Please enter a valid email address.'), email.focus();
+      if (digits.length < 7 || digits.length > 15) return showError('Please enter a valid phone number.'), phone.focus(), false;
+      if (email.value.trim() && !email.checkValidity()) return showError('Please enter a valid email address.'), email.focus(), false;
+      return true;
+    }
 
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      clearError();
+      if (validateStep1()) show('step2');
+    });
+    document.getElementById('backBtn').addEventListener('click', () => show('step1'));
+
+    // Pressing Enter on page 1 goes to Next instead of submitting.
+    step1.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('nextBtn').click(); }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+      if (step2.hidden) return;
+
+      if (!form.querySelector('input[name="Interested in Future Events"]:checked')) {
+        return showError('Please choose Yes or No.');
+      }
       if (!window.SCRIPT_URL || window.SCRIPT_URL.startsWith('PASTE_')) {
         return showError('This form is not connected to a sheet yet (set SCRIPT_URL in config.js).');
       }
@@ -82,8 +133,7 @@
         const out = await res.json();
         if (!out.ok) throw new Error(out.error || 'Submission failed');
         form.reset();
-        document.getElementById('formView').hidden = true;
-        document.getElementById('doneView').hidden = false;
+        show('done');
       } catch (err) {
         showError('Sorry, something went wrong. Please check your connection and try again.');
         console.error(err);
@@ -93,10 +143,7 @@
       }
     });
 
-    document.getElementById('againBtn').addEventListener('click', () => {
-      document.getElementById('doneView').hidden = true;
-      document.getElementById('formView').hidden = false;
-    });
+    document.getElementById('againBtn').addEventListener('click', () => show('step1'));
   </script>
 </body>
 </html>
