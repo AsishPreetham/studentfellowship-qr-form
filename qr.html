@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form QR Code</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <main class="card qr-wrap">
+    <h1>Scan to register</h1>
+    <p class="sub">Student Fellowship</p>
+    <div id="qr"></div>
+    <p class="url" id="url"></p>
+
+    <div class="no-print">
+      <label for="target">Form link (defaults to this site's form page)</label>
+      <input id="target" type="url">
+      <button type="button" id="makeBtn">Update QR code</button>
+      <button type="button" id="dlBtn" class="link">Download PNG</button>
+      <button type="button" class="link" onclick="window.print()">Print</button>
+    </div>
+  </main>
+
+  <script>
+    // Default: the index.html sitting next to this page (e.g. your GitHub Pages form).
+    const defaultUrl = new URL('./', location.href).href;
+    const input = document.getElementById('target');
+    const box = document.getElementById('qr');
+    input.value = new URLSearchParams(location.search).get('url') || defaultUrl;
+
+    function make() {
+      box.innerHTML = '';
+      new QRCode(box, { text: input.value, width: 260, height: 260, correctLevel: QRCode.CorrectLevel.M });
+      document.getElementById('url').textContent = input.value;
+    }
+
+    document.getElementById('makeBtn').onclick = make;
+    document.getElementById('dlBtn').onclick = () => {
+      const canvas = box.querySelector('canvas');
+      const a = document.createElement('a');
+      a.download = 'fellowship-form-qr.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+    make();
+  </script>
+</body>
+</html>

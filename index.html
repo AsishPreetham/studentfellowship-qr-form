@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Fellowship Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <section id="formView">
+      <h1>Student Fellowship</h1>
+      <p class="sub">Fill in your details below. It takes less than a minute.</p>
+
+      <!-- Each field's "name" becomes a column in the Google Sheet. Add or remove fields freely. -->
+      <form id="regForm" novalidate>
+        <label for="fullName">Full name <span class="req">*</span></label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+
+        <label for="email">Email <span class="req">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+
+        <label for="college">College / Institution</label>
+        <input id="college" name="college" type="text" autocomplete="organization">
+
+        <label for="year">Year of study</label>
+        <select id="year" name="year">
+          <option value="">Select…</option>
+          <option>1st year</option>
+          <option>2nd year</option>
+          <option>3rd year</option>
+          <option>4th year</option>
+          <option>Postgraduate</option>
+          <option>Other</option>
+        </select>
+
+        <label for="comments">Comments / prayer requests</label>
+        <textarea id="comments" name="comments"></textarea>
+
+        <!-- Honeypot for bots: hidden from people -->
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button id="submitBtn" type="submit">Submit</button>
+        <div id="msg" class="msg" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="doneView" class="done" hidden>
+      <div class="tick">✓</div>
+      <h1>Thank you!</h1>
+      <p class="sub">Your details have been recorded.</p>
+      <button class="link" type="button" id="againBtn">Submit another response</button>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    const form = document.getElementById('regForm');
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
+
+    function showError(text) {
+      msg.textContent = text;
+      msg.className = 'msg error';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'msg';
+
+      const name = form.fullName.value.trim();
+      const email = form.email.value.trim();
+      if (!name) return showError('Please enter your full name.'), form.fullName.focus();
+      if (!email || !form.email.checkValidity()) return showError('Please enter a valid email address.'), form.email.focus();
+
+      if (!window.SCRIPT_URL || window.SCRIPT_URL.startsWith('PASTE_')) {
+        return showError('This form is not connected to a sheet yet (set SCRIPT_URL in config.js).');
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+      try {
+        // URL-encoded body = a "simple" request, so no CORS preflight is needed.
+        const res = await fetch(window.SCRIPT_URL, {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(form)),
+        });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || 'Submission failed');
+        form.reset();
+        document.getElementById('formView').hidden = true;
+        document.getElementById('doneView').hidden = false;
+      } catch (err) {
+        showError('Sorry, something went wrong. Please check your connection and try again.');
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit';
+      }
+    });
+
+    document.getElementById('againBtn').addEventListener('click', () => {
+      document.getElementById('doneView').hidden = true;
+      document.getElementById('formView').hidden = false;
+    });
+  </script>
+</body>
+</html>
