@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joy to the World · About Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <a class="back" href="lyrics.html">← Lyrics</a>
+    <p class="step">ℹ️ About Us</p>
+    <h1>Know More About Us</h1>
+    <p class="sub">Students Fellowship Chicago</p>
+
+    <section class="info">
+      <h2>🙏 Who we are</h2>
+      <p>International Indian students who live in and around Chicagoland.</p>
+    </section>
+
+    <section class="info">
+      <h2>📅 When we meet</h2>
+      <p><strong>Every Tuesday, 7:30 PM</strong></p>
+    </section>
+
+    <section class="info">
+      <h2>✨ What we do</h2>
+      <p>Bible study, worship nights, outreach, retreats…</p>
+    </section>
+
+    <section class="info">
+      <h2>📞 Get in touch</h2>
+      <p>For more info feel free to text:</p>
+      <p><a class="info-link" href="sms:+13617658056">+1 (361) 765-8056</a></p>
+      <p><a class="info-link" href="sms:+13129184878">+1 (312) 918-4878</a></p>
+      <p><a class="insta" href="https://www.instagram.com/students_fellowship_chicago/" target="_blank" rel="noopener">📸 Follow us on Instagram<span>@students_fellowship_chicago</span></a></p>
+    </section>
+
+    <section class="end">
+      <div id="joinBox">
+        <p class="sub center">Would you like to hear about our future events?</p>
+        <a class="button" href="index.html">✍️ Stay Connected</a>
+      </div>
+      <div id="joinedBox" class="joined" hidden>✓ You're connected. Thank you!</div>
+      <a class="link-a" href="lyrics.html">🎵 Back to lyrics</a>
+    </section>
+  </main>
+
+  <script src="decor.js"></script>
+  <script>
+    // If this phone already submitted the form, don't ask again.
+    try {
+      if (localStorage.getItem('joyConnected')) {
+        document.getElementById('joinBox').hidden = true;
+        document.getElementById('joinedBox').hidden = false;
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>

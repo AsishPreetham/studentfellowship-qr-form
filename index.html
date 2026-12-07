@@ -57,7 +57,8 @@
       <div class="tick">✓</div>
       <h1>Thank you!</h1>
       <p class="sub">Your details have been recorded. Merry Christmas!</p>
-      <button class="link" type="button" id="againBtn">Submit another response</button>
+      <a class="button green" href="lyrics.html">🎵 Go to the Lyrics →</a>
+      <button class="link small" type="button" id="againBtn">Submit another response</button>
     </section>
   </main>
 
@@ -134,6 +135,7 @@
         const out = await res.json();
         if (!out.ok) throw new Error(out.error || 'Submission failed');
         form.reset();
+        try { localStorage.setItem('joyConnected', '1'); } catch (_) {}
         show('done');
       } catch (err) {
         showError('Sorry, something went wrong. Please check your connection and try again.');

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joy to the World · Carols</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card wide">
+    <p class="step">🎵 Christmas Carols</p>
+    <h1>Joy to the World</h1>
+    <p class="sub">Scroll down to sing along, or tap a song to jump to it.</p>
+
+    <!-- Song list: numbers match the PDF -->
+    <nav class="songs" aria-label="Songs">
+      <a href="#song-1"><b>1</b> Kreesthu Puttenu</a>
+      <a href="#song-2"><b>2</b> Oranna Oranna</a>
+      <a href="#song-3"><b>3</b> Andaala Thaara</a>
+      <a href="#song-4"><b>4</b> Putte Yesudu Nedu</a>
+      <a href="#song-5"><b>5</b> Bethlehemulo Sandadi</a>
+      <a href="#song-6"><b>5</b> Yeshu Masih Tere Jaisa Hai Koi Nahi</a>
+      <a href="#song-7"><b>6</b> Shor Duniya Mein</a>
+      <a href="#song-8"><b>7</b> Joy to the World</a>
+      <a href="#song-9"><b>8</b> Hark the Herald Angels Sing</a>
+      <a href="#song-10"><b>9</b> Angels We Have Heard on High</a>
+      <a href="#song-11"><b>10</b> O Come, All Ye Faithful</a>
+    </nav>
+
+    <!-- Lyrics: one image per PDF page. Song markers sit at each title's position (% from top of the page). -->
+    <div class="lyrics">
+      <div class="page"><img src="lyrics/page-1.jpg" width="1101" height="1552" alt="Lyrics page 1: Kreesthu Puttenu, Oranna Oranna">
+        <span class="anchor" id="song-1" style="top:3.5%"></span><span class="anchor" id="song-2" style="top:67.7%"></span></div>
+      <div class="page"><img src="lyrics/page-2.jpg" width="1101" height="1515" alt="Lyrics page 2: Oranna Oranna, Andaala Thaara">
+        <span class="anchor" id="song-3" style="top:36.7%"></span></div>
+      <div class="page"><img src="lyrics/page-3.jpg" width="1101" height="1463" loading="lazy" alt="Lyrics page 3: Andaala Thaara, Putte Yesudu Nedu, Bethlehemulo Sandadi">
+        <span class="anchor" id="song-4" style="top:17.8%"></span><span class="anchor" id="song-5" style="top:65.9%"></span></div>
+      <div class="page"><img src="lyrics/page-4.jpg" width="1101" height="1446" loading="lazy" alt="Lyrics page 4: Bethlehemulo Sandadi, Yeshu Masih Tere Jaisa Hai Koi Nahi">
+        <span class="anchor" id="song-6" style="top:38.3%"></span></div>
+      <div class="page"><img src="lyrics/page-5.jpg" width="1101" height="1480" loading="lazy" alt="Lyrics page 5: Shor Duniya Mein, Joy to the World">
+        <span class="anchor" id="song-7" style="top:3.4%"></span><span class="anchor" id="song-8" style="top:73.9%"></span></div>
+      <div class="page"><img src="lyrics/page-6.jpg" width="1101" height="1534" loading="lazy" alt="Lyrics page 6: Joy to the World, Hark the Herald Angels Sing">
+        <span class="anchor" id="song-9" style="top:39.3%"></span></div>
+      <div class="page"><img src="lyrics/page-7.jpg" width="1101" height="1498" loading="lazy" alt="Lyrics page 7: Hark the Herald Angels Sing, Angels We Have Heard on High">
+        <span class="anchor" id="song-10" style="top:46.8%"></span></div>
+      <div class="page"><img src="lyrics/page-8.jpg" width="1101" height="1105" loading="lazy" alt="Lyrics page 8: Angels We Have Heard on High, O Come All Ye Faithful">
+        <span class="anchor" id="song-11" style="top:21.4%"></span></div>
+    </div>
+
+    <p class="center small-note"><a class="link-a" href="lyrics/Carols.pdf" download>⬇ Download the PDF</a></p>
+
+    <section class="end">
+      <div class="xmas">🎄</div>
+      <h2 class="center">Merry Christmas!</h2>
+      <p class="sub center">Thank you for celebrating with us.</p>
+      <a class="button green" href="about.html">ℹ️ Know More About Us →</a>
+    </section>
+  </main>
+
+  <script src="decor.js"></script>
+</body>
+</html>

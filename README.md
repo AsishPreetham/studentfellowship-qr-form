@@ -13,6 +13,10 @@ No server or paid hosting: the form is a static page on GitHub Pages and the Goo
 | File | What it is |
 |---|---|
 | `index.html` | The form people see after scanning |
+| `lyrics.html` | Carol lyrics (images of `lyrics/Carols.pdf`), linked from the thank-you screen |
+| `about.html` | About the fellowship, linked from the end of the lyrics |
+| `lyrics/` | The carols PDF and its page images |
+| `decor.js` | Snow, stars, lights and gift-box decorations |
 | `style.css` | Styling for the form and QR pages |
 | `config.js` | Holds your Apps Script web app URL |
 | `qr.html` | Generates a printable / downloadable QR code for the form |
