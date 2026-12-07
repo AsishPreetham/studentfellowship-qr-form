@@ -10,7 +10,7 @@
  */
 
 const SHEET_NAME = 'Responses';
-const REQUIRED_FIELDS = ['First Name', 'Last Name', 'Email'];
+const REQUIRED_FIELDS = ['First Name', 'Last Name', 'Phone'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -70,10 +70,13 @@ function ensureHeaders(sheet, fields) {
   return headers;
 }
 
-/** Stop values like "=HYPERLINK(...)" from being run as spreadsheet formulas. */
+/**
+ * Store values as plain text: stops "=HYPERLINK(...)" from running as a formula,
+ * and keeps phone numbers like "09876..." or "+91..." exactly as typed.
+ */
 function sanitize(value) {
   const s = value == null ? '' : String(value).trim();
-  return /^[=+\-@]/.test(s) ? "'" + s : s;
+  return /^[=+\-@0-9]/.test(s) ? "'" + s : s;
 }
 
 function json(obj) {

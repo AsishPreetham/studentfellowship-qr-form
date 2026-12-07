@@ -20,11 +20,11 @@
         <label for="lastName">Last name <span class="req">*</span></label>
         <input id="lastName" name="Last Name" type="text" autocomplete="family-name" required>
 
-        <label for="email">Email <span class="req">*</span></label>
-        <input id="email" name="Email" type="email" autocomplete="email" required>
+        <label for="email">Email</label>
+        <input id="email" name="Email" type="email" autocomplete="email">
 
-        <label for="phone">Phone number</label>
-        <input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel">
+        <label for="phone">Phone number <span class="req">*</span></label>
+        <input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required>
 
         <!-- Honeypot for bots: hidden from people -->
         <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -59,10 +59,13 @@
 
       const first = document.getElementById('firstName');
       const last = document.getElementById('lastName');
+      const phone = document.getElementById('phone');
       const email = document.getElementById('email');
       if (!first.value.trim()) return showError('Please enter your first name.'), first.focus();
       if (!last.value.trim()) return showError('Please enter your last name.'), last.focus();
-      if (!email.value.trim() || !email.checkValidity()) return showError('Please enter a valid email address.'), email.focus();
+      const digits = phone.value.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) return showError('Please enter a valid phone number.'), phone.focus();
+      if (email.value.trim() && !email.checkValidity()) return showError('Please enter a valid email address.'), email.focus();
 
       if (!window.SCRIPT_URL || window.SCRIPT_URL.startsWith('PASTE_')) {
         return showError('This form is not connected to a sheet yet (set SCRIPT_URL in config.js).');

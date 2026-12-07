@@ -48,7 +48,7 @@ Open `https://<your-username>.github.io/<repo-name>/qr.html`. It shows a QR code
 Scan it with a phone, submit a test entry, and check the **Responses** tab in your sheet.
 
 ## Changing the form fields
-Edit the fields in `index.html`. The `name` of each input becomes a column header in the sheet, and new columns are added automatically. Required fields are First Name, Last Name and Email (checked in both `index.html` and `Code.gs`, in `REQUIRED_FIELDS`). If you change `Code.gs`, redeploy a new version.
+Edit the fields in `index.html`. The `name` of each input becomes a column header in the sheet, and new columns are added automatically. Required fields are First Name, Last Name and Phone (checked in both `index.html` and `Code.gs`, in `REQUIRED_FIELDS`). If you change `Code.gs`, redeploy a new version.
 
 ## Testing locally
 ```bash
